@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Transcribe dashboard for fast audio-to-text conversion, export, and quick editing.">
+    <title>Smart Transcribe Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+<div class="dashboard-shell">
+    <header class="dashboard-header">
+        <div class="brand">
+            <div class="brand-icon"><i class="fas fa-microphone"></i></div>
+            <div>
+                <h1>Smart Transcribe</h1>
+                <p>AI-powered audio transcription and export dashboard.</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="button button-secondary" onclick="window.location.reload()">
+                <i class="fas fa-sync-alt"></i> Refresh
+            </button>
+        </div>
+    </header>
+
+    <main class="dashboard-grid">
+        <section class="panel panel-primary">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">Live Transcript Studio</p>
+                    <h2>Upload, record, and convert speech to text.</h2>
+                </div>
+                <span class="badge">AI Ready</span>
+            </div>
+
+            <div class="upload-panel">
+                <label class="file-control" for="audioInput">
+                    <div class="file-control-icon"><i class="fas fa-upload"></i></div>
+                    <div>
+                        <span class="file-control-title">Upload audio file</span>
+                        <span class="file-control-subtitle">MP3, WAV, M4A, OGG, FLAC</span>
+                    </div>
+                </label>
+                <input id="audioInput" type="file" accept="audio/*" hidden>
+                <div id="dropZone" class="drop-zone">
+                    <div><i class="fas fa-cloud-arrow-up"></i></div>
+                    <p>Drag & drop audio here, or choose a file.</p>
+                </div>
+                <div class="controls-row">
+                    <button id="recordBtn" class="button button-accent">
+                        <i class="fas fa-circle-dot"></i> Record Audio
+                    </button>
+                    <div class="select-wrapper">
+                        <label for="languageSelect">Target language</label>
+                        <select id="languageSelect">
+                            <option>English</option>
+                            <option>Spanish</option>
+                            <option>French</option>
+                            <option>Hindi</option>
+                            <option>German</option>
+                            <option>Chinese</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="status-panel">
+                    <p id="statusText">Ready to transcribe. Upload audio or record a clip to start.</p>
+                </div>
+            </div>
+
+            <div class="transcription-panel">
+                <div class="panel-toolbar">
+                    <div>
+                        <p class="eyebrow">Transcript</p>
+                        <span class="subtle">Generated text appears here after conversion.</span>
+                    </div>
+                    <div class="toolbar-actions">
+                        <button id="copyTextBtn" class="button button-secondary"><i class="fas fa-copy"></i> Copy</button>
+                        <button id="downloadTextBtn" class="button button-secondary"><i class="fas fa-download"></i> Download</button>
+                    </div>
+                </div>
+
+                <textarea id="transcriptArea" placeholder="Your transcription will appear here..." readonly></textarea>
+            </div>
+
+            <div class="panel-footer">
+                <button id="submitBtn" class="button button-primary button-block">
+                    <i class="fas fa-play"></i> Convert to text
+                </button>
+            </div>
+        </section>
+
+        <aside class="panel panel-secondary">
+            <div class="info-card">
+                <h3>How it works</h3>
+                <p>Upload an audio file or record directly in your browser. The dashboard sends your audio to the transcription API and returns editable text instantly.</p>
+            </div>
+            <div class="feature-list">
+                <div class="feature-item"><i class="fas fa-check"></i> One-click transcription</div>
+                <div class="feature-item"><i class="fas fa-check"></i> Live recording support</div>
+                <div class="feature-item"><i class="fas fa-check"></i> Smart language selection</div>
+                <div class="feature-item"><i class="fas fa-check"></i> Fast TXT export</div>
+            </div>
+            <div class="panel-card">
+                <h4>Pro Tip</h4>
+                <p>For best results, use clear audio and keep background noise low. Short voice notes also transcribe faster.</p>
+            </div>
+        </aside>
+    </main>
+</div>
+
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

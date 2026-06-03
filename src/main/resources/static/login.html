@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login — Smart Transcribe</title>
+  <link href="/css/main.css" rel="stylesheet">
+</head>
+<body class="dark-mode">
+  <main class="container">
+    <div class="auth-form card">
+      <h2>Welcome back</h2>
+      <form data-auth="login">
+        <input name="email" type="email" placeholder="Email" required>
+        <input name="password" type="password" placeholder="Password" required>
+        <div class="form-error" style="color:#ffb4b4;min-height:18px"></div>
+        <button type="submit">Sign in</button>
+      </form>
+      <p style="margin-top:8px;color:var(--muted)">Don't have an account? <a href="/register.html">Create one</a></p>
+    </div>
+  </main>
+  <script src="/js/main.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>
